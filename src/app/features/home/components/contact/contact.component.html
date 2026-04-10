@@ -1,70 +1,65 @@
 <div class="section-wrap" id="contact">
   <div class="contact-grid">
+
+    <!-- LEFT -->
     <div>
       <p class="section-label">GET IN TOUCH</p>
 
-      <h2 class="section-title">Let's build something<br />great together</h2>
+      <h2 class="section-title">
+        Let's build something<br>great together
+      </h2>
 
       <p class="section-sub">
-        Have a question or want to see Malkrís in action? Send us a message or book a demo call
-        directly.
+        Have a question or want to see Malkrís in action? Send us a message
+        or book a demo call directly.
       </p>
 
-      <form class="contact-form" (ngSubmit)="submitForm()">
+      <form [formGroup]="contactForm" (ngSubmit)="submitForm()" class="contact-form">
+
         <div class="form-row">
-          <div>
-            <label>First Name</label>
-            <input type="text" [(ngModel)]="formData.fname" name="fname" />
-          </div>
-
-          <div>
-            <label>Last Name</label>
-            <input type="text" [(ngModel)]="formData.lname" name="lname" />
-          </div>
+          <input placeholder="First Name" formControlName="fname" />
+          <input placeholder="Last Name" formControlName="lname" />
         </div>
 
-        <div>
-          <label>Work Email</label>
-          <input type="email" [(ngModel)]="formData.email" name="email" />
-        </div>
+        <input placeholder="Work Email" formControlName="email" />
+        <input placeholder="Company" formControlName="company" />
 
-        <div>
-          <label>Company</label>
-          <input type="text" [(ngModel)]="formData.company" name="company" />
-        </div>
+        <select formControlName="interest">
+          <option>Select a solution</option>
+          <option>CRM</option>
+          <option>Analytics</option>
+          <option>HR</option>
+        </select>
 
-        <div>
-          <label>Interested In</label>
-          <select [(ngModel)]="formData.interest" name="interest">
-            <option>Select a solution</option>
-            <option>CRM</option>
-            <option>Analytics</option>
-            <option>HR</option>
-          </select>
-        </div>
+        <textarea placeholder="Message" formControlName="message"></textarea>
 
-        <div>
-          <label>Message</label>
-          <textarea [(ngModel)]="formData.message" name="message"></textarea>
-        </div>
+        <button class="form-submit" type="submit">
+          Send Message →
+        </button>
 
-        <button class="form-submit" type="submit">Send Message →</button>
       </form>
     </div>
 
+    <!-- RIGHT -->
     <div class="contact-card">
+
       <h3>Book a Live Demo</h3>
 
-      <p>See Malkrís in action with a personalized 30–minute walkthrough with our team.</p>
+      <p>
+        See Malkrís in action with a personalized 30–minute walkthrough with our team.
+      </p>
 
       <div class="demo-box">
         <div class="demo-icon">📅</div>
         <p>Schedule a time that works for you</p>
 
-        <button class="demo-btn" type="button" (click)="openCalendly()">Open Scheduler →</button>
+        <button class="demo-btn" type="button" (click)="openCalendly()">
+          Open Scheduler →
+        </button>
       </div>
 
       <div class="contact-info-cards">
+
         <div class="info-card">
           <span>✉️</span>
           <div>
@@ -88,7 +83,10 @@
             <div class="info-text">Within 24 hours</div>
           </div>
         </div>
+
       </div>
+
     </div>
+
   </div>
 </div>

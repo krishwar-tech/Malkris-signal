@@ -1,9 +1,10 @@
-<nav id="navbar">
+<nav id="navbar" [class.menu-open]="isOpen()">
+
   <a href="/" class="nav-logo" (click)="navigateTo('hero'); $event.preventDefault()">
     <img src="Navbar_logo.jpeg" alt="Malkrís Logo" />
   </a>
 
-  <ul class="nav-links" [class.mobile-open]="isOpen">
+  <ul class="nav-links" [class.mobile-open]="isOpen()">
     <li>
       <a href="/about" (click)="navigateTo('about'); $event.preventDefault()">About</a>
     </li>
@@ -32,4 +33,5 @@
     <span></span>
     <span></span>
   </button>
+
 </nav>

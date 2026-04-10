@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
@@ -8,17 +8,19 @@ import { Router } from '@angular/router';
   styleUrls: ['./navbar.component.css'],
 })
 export class NavbarComponent implements OnInit, OnDestroy {
-  isOpen = false;
+
+  // ✅ SIGNAL
+  isOpen = signal(false);
 
   constructor(private router: Router) {}
 
   toggleMenu() {
-    this.isOpen = !this.isOpen;
-    document.body.style.overflow = this.isOpen ? 'hidden' : 'auto';
+    this.isOpen.update(v => !v);
+    document.body.style.overflow = this.isOpen() ? 'hidden' : 'auto';
   }
 
   navigateTo(sectionId: string) {
-    this.isOpen = false;
+    this.isOpen.set(false);
     document.body.style.overflow = 'auto';
 
     this.router.navigate(['/', sectionId]);
@@ -39,7 +41,6 @@ export class NavbarComponent implements OnInit, OnDestroy {
 
   private scrollHandler = () => {
     const sections = ['hero', 'about', 'solutions', 'pricing', 'contact'];
-
     let current = '';
 
     sections.forEach((id) => {

@@ -1,28 +1,31 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, ReactiveFormsModule],
   templateUrl: './contact.component.html',
   styleUrls: ['./contact.component.css']
 })
 export class ContactComponent {
 
-  formData = {
-    fname: '',
-    lname: '',
-    email: '',
-    company: '',
-    interest: '',
-    message: ''
-  };
+  submitted = signal(false);
 
-  submitted = false;
+  contactForm!: FormGroup;
 
-  // ✅ FIXED — INSIDE CLASS
+  constructor(private fb: FormBuilder) {
+    this.contactForm = this.fb.group({
+      fname: ['', Validators.required],
+      lname: [''],
+      email: ['', [Validators.required, Validators.email]],
+      company: [''],
+      interest: [''],
+      message: ['']
+    });
+  }
+
   openCalendly() {
     const calendly = (window as any).Calendly;
 
@@ -30,32 +33,20 @@ export class ContactComponent {
       calendly.initPopupWidget({
         url: 'https://calendly.com/malkrispvtltd/30min'
       });
-    } else {
-      alert('Calendly not loaded. Please refresh.');
     }
   }
 
   submitForm() {
-    if (!this.formData.fname || !this.formData.email) {
+    if (this.contactForm.invalid) {
       alert('Please fill required fields');
       return;
     }
 
-    console.log('Form Data:', this.formData);
+    console.log(this.contactForm.value);
 
-    this.submitted = true;
+    this.submitted.set(true);
+    this.contactForm.reset();
 
-    this.formData = {
-      fname: '',
-      lname: '',
-      email: '',
-      company: '',
-      interest: '',
-      message: ''
-    };
-
-    setTimeout(() => {
-      this.submitted = false;
-    }, 4000);
+    setTimeout(() => this.submitted.set(false), 4000);
   }
 }
